@@ -1,0 +1,25 @@
+// Add this field to your existing User model in schema.prisma
+// Then run: npx prisma migrate dev --name add-last-seen-update-version
+
+model User {
+  // ... your existing fields ...
+
+  // What's New tracking - stores the version (ISO date) of the last update the user has seen
+  // Example value: "2024-01-15"
+  lastSeenUpdateVersion String?
+
+  // ... your existing fields ...
+}
+
+// ============================================================
+// ALTERNATIVE: If using a different ORM
+// ============================================================
+
+// Drizzle example:
+// export const users = pgTable('users', {
+//   ...existingColumns,
+//   lastSeenUpdateVersion: text('last_seen_update_version'),
+// });
+
+// Raw SQL migration:
+// ALTER TABLE users ADD COLUMN last_seen_update_version TEXT;
